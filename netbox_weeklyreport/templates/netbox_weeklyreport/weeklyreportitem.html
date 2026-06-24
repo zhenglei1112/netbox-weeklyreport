@@ -1,0 +1,65 @@
+{% extends 'generic/object.html' %}
+
+{% block content %}
+  <div class="row">
+    <div class="col col-md-6">
+      <div class="card">
+        <h5 class="card-header">工作条目详情</h5>
+        <div class="card-body">
+          <table class="table table-hover attr-table">
+            <tr>
+              <th scope="row">所属周报</th>
+              <td><a href="{{ object.report.get_absolute_url }}">{{ object.report }}</a></td>
+            </tr>
+            <tr>
+              <th scope="row">任务来源</th>
+              <td>{{ object.get_task_source_display }}</td>
+            </tr>
+            <tr>
+              <th scope="row">计划完成时间</th>
+              <td>{{ object.completed_date }}</td>
+            </tr>
+            <tr>
+              <th scope="row">完成情况</th>
+              <td>{{ object.get_status_display }}</td>
+            </tr>
+            <tr>
+              <th scope="row">部门审核</th>
+              <td>
+                {% if object.audit_status == 'qualified' %}
+                  <span class="badge bg-success">{{ object.get_audit_status_display }}</span>
+                {% elif object.audit_status == 'unqualified' %}
+                  <span class="badge bg-danger">{{ object.get_audit_status_display }}</span>
+                {% elif object.audit_status == 'done' %}
+                  <span class="badge bg-primary">{{ object.get_audit_status_display }}</span>
+                {% else %}
+                  <span class="badge bg-secondary">{{ object.get_audit_status_display }}</span>
+                {% endif %}
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col col-md-6">
+      <div class="card mb-3">
+        <h5 class="card-header">工作内容 & 目标</h5>
+        <div class="card-body">
+          <p><strong>主要工作内容：</strong></p>
+          <p class="text-muted">{{ object.subject }}</p>
+          <hr />
+          <p><strong>本周目标：</strong></p>
+          <p class="text-muted">{{ object.target }}</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h5 class="card-header">情况说明</h5>
+        <div class="card-body">
+          <p>{{ object.description|linebreaksbr }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

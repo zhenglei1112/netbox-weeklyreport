@@ -1,0 +1,47 @@
+{% extends 'generic/object.html' %}
+{% load render_table from django_tables2 %}
+
+{% block content %}
+  <div class="row">
+    <div class="col col-md-4">
+      <div class="card">
+        <h5 class="card-header">周报基本信息</h5>
+        <div class="card-body">
+          <table class="table table-hover attr-table">
+            <tr>
+              <th scope="row">汇报人</th>
+              <td>{{ object.user.get_full_name|default:object.user.username }}</td>
+            </tr>
+            <tr>
+              <th scope="row">周起始日期</th>
+              <td>{{ object.start_date }}</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col col-md-8">
+      {% include 'inc/panels/tags.html' %}
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col col-md-12">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">工作明细条目</h5>
+          {% if perms.netbox_weeklyreport.add_weeklyreportitem %}
+            <a href="{{ add_item_url }}" class="btn btn-primary btn-sm">
+              <i class="mdi mdi-plus-thick" aria-hidden="true"></i> 添加工作明细
+            </a>
+          {% endif %}
+        </div>
+        <div class="card-body table-responsive">
+          {% render_table items_table %}
+          {% include 'netbox_weeklyreport/inc/custom_pagination.html' with table=items_table %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
